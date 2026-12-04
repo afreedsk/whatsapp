@@ -1,0 +1,969 @@
+@import url(
+  'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap'
+);
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f4f7f5;
+  color: #20302a;
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 250px;
+  background: #10342b;
+  color: white;
+  padding: 25px 15px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px 28px;
+}
+
+.brand-icon {
+  width: 37px;
+  height: 37px;
+  background: #1a9b69;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.brand h2 {
+  font: 800 18px Manrope;
+  margin: 0;
+}
+
+.brand span {
+  color: #9ab5a8;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.sidebar-section {
+  font-size: 10px;
+  color: #91aaa0;
+  letter-spacing: 1.4px;
+  margin: 10px 10px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 0;
+  background: transparent;
+  color: #d1e2db;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #245346;
+  color: white;
+}
+
+.nav-count {
+  margin-left: auto;
+  font-size: 11px;
+  background: #147a55;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #31564a;
+  padding: 20px 8px 5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-bottom b {
+  display: block;
+  font-size: 12px;
+}
+
+.sidebar-bottom small {
+  display: block;
+  font-size: 10px;
+  color: #9ab5a8;
+  margin-top: 4px;
+}
+
+.profile-icon {
+  width: 35px;
+  height: 35px;
+  background: #245346;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-close,
+.mobile-menu {
+  display: none;
+}
+
+
+/* MAIN */
+
+.main-content {
+  width: 100%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 28px 35px;
+  min-width: 0;
+}
+
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.header-left,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.breadcrumb {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #80918a;
+}
+
+.top-header h1 {
+  font: 800 27px Manrope;
+  margin: 5px 0 0;
+}
+
+.header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.connection-label {
+  font-size: 11px;
+  color: #63766d;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.online-dot {
+  width: 8px;
+  height: 8px;
+  background: #1a9b69;
+  border-radius: 50%;
+}
+
+.refresh-button,
+.primary-button {
+  background: #147a55;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.refresh-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.notice {
+  background: #e6f7ed;
+  color: #176b4b;
+  border: 1px solid #c9e9d5;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notice button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+}
+
+.safety-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fff5df;
+  border: 1px solid #f2e2bd;
+  color: #805e1d;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+
+/* INBOX */
+
+.inbox-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 16px;
+  height: 650px;
+  min-height: 500px;
+}
+
+.customer-panel,
+.chat-panel,
+.content-card {
+  background: white;
+  border: 1px solid #e3ebe6;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.customer-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-heading {
+  padding: 20px;
+  border-bottom: 1px solid #edf1ee;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-heading h2,
+.section-heading h2 {
+  font: 700 16px Manrope;
+  margin: 0;
+}
+
+.panel-heading p,
+.section-heading p {
+  font-size: 12px;
+  color: #819087;
+  margin: 6px 0 0;
+}
+
+.search-box {
+  margin: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f7f5;
+  padding: 0 11px;
+  border-radius: 8px;
+}
+
+.search-box input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.customer-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.customer-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  padding: 14px;
+  border: 0;
+  border-bottom: 1px solid #edf1ee;
+  background: white;
+}
+
+.customer-item:hover,
+.customer-item.selected {
+  background: #eff8f2;
+}
+
+.customer-avatar {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 50%;
+  background: #d8eee1;
+  color: #147a55;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.customer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.customer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.customer-top b {
+  font-size: 12px;
+}
+
+.customer-top small {
+  font-size: 9px;
+  color: #85938b;
+  white-space: nowrap;
+}
+
+.customer-info > span {
+  display: block;
+  font-size: 11px;
+  color: #67776f;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  margin: 5px 0;
+}
+
+.customer-info > small {
+  color: #8a9991;
+  font-size: 10px;
+}
+
+.chat-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.chat-header b {
+  display: block;
+  font-size: 13px;
+}
+
+.chat-header small {
+  color: #819087;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  background: #f5f9f6;
+}
+
+.message-row {
+  display: flex;
+}
+
+.message-row.incoming {
+  justify-content: flex-start;
+}
+
+.message-row.outgoing {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: 78%;
+  padding: 11px 14px;
+  border-radius: 11px;
+  box-shadow: 0 2px 5px #00000008;
+}
+
+.incoming .message-bubble {
+  background: white;
+}
+
+.outgoing .message-bubble {
+  background: #d7f5e1;
+}
+
+.message-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.message-bubble small {
+  display: block;
+  font-size: 9px;
+  color: #819087;
+  margin-top: 7px;
+  text-align: right;
+}
+
+.attachment-label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: #147a55;
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+
+.reply-area {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid #edf1ee;
+}
+
+.reply-area textarea {
+  resize: vertical;
+  min-height: 55px;
+  padding: 11px;
+  border: 1px solid #dbe5df;
+  border-radius: 8px;
+  outline-color: #147a55;
+}
+
+.reply-area button {
+  align-self: flex-end;
+  background: #147a55;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.reply-area button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.empty-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.empty-chat-icon {
+  width: 70px;
+  height: 70px;
+  background: #e6f5eb;
+  color: #147a55;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.empty-chat h2 {
+  font: 700 17px Manrope;
+  margin: 15px 0 5px;
+}
+
+.empty-chat p {
+  color: #819087;
+  max-width: 300px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* CONTENT CARDS */
+
+.content-card {
+  padding: 22px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.pharmacist-setting {
+  max-width: 420px;
+  margin-bottom: 20px;
+}
+
+.pharmacist-setting label,
+.prescription-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #607169;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dbe5df;
+  border-radius: 8px;
+  padding: 10px;
+  background: white;
+  color: #26362f;
+  outline-color: #147a55;
+}
+
+.prescription-card {
+  border-top: 1px solid #edf1ee;
+  padding: 20px 0;
+}
+
+.prescription-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prescription-header h3 {
+  font: 700 15px Manrope;
+  margin: 0;
+}
+
+.prescription-header p {
+  font-size: 12px;
+  color: #788a80;
+  margin: 6px 0;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 5px 10px;
+  background: #edf4ef;
+  color: #466557;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-badge.approved,
+.status-badge.delivered {
+  background: #e3f6e9;
+  color: #176b4b;
+}
+
+.status-badge.rejected,
+.status-badge.cancelled {
+  background: #fff0f0;
+  color: #ae3f3f;
+}
+
+.status-badge.under-review,
+.status-badge.clarification-required {
+  background: #fff5df;
+  color: #805e1d;
+}
+
+.prescription-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f5f8f6;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+
+.prescription-file > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.prescription-file b {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.prescription-file small {
+  display: block;
+  color: #87968d;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.prescription-file a {
+  color: #147a55;
+  font-size: 11px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.review-note {
+  background: #fff8e9;
+  color: #805e1d;
+  padding: 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.prescription-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.full-field {
+  grid-column: 1 / -1;
+}
+
+.prescription-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.secondary-button,
+.danger-button {
+  padding: 10px 13px;
+  border-radius: 8px;
+  border: 1px solid #dce6df;
+  background: white;
+  color: #51655b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.danger-button {
+  background: #fff0f0;
+  color: #ae3f3f;
+  border-color: #f0dada;
+}
+
+.review-meta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: #84948b;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+
+/* ORDERS TABLE */
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th {
+  text-align: left;
+  padding: 13px;
+  color: #77877e;
+  font-size: 11px;
+  background: #f5f8f6;
+}
+
+td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #edf1ee;
+  font-size: 12px;
+}
+
+td select {
+  min-width: 140px;
+  font-size: 11px;
+}
+
+
+/* INVENTORY */
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(220px, 1fr)
+  );
+  gap: 14px;
+}
+
+.product-card {
+  border: 1px solid #e3ebe6;
+  border-radius: 11px;
+  padding: 17px;
+}
+
+.product-icon {
+  width: 43px;
+  height: 43px;
+  background: #e6f5eb;
+  color: #147a55;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.product-card h3 {
+  font: 700 14px Manrope;
+  margin: 14px 0 5px;
+}
+
+.product-card p {
+  font-size: 11px;
+  color: #819087;
+  margin: 0;
+}
+
+.product-price {
+  font: 800 19px Manrope;
+  color: #147a55;
+  margin: 14px 0;
+}
+
+.product-stock {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 10px;
+  color: #65776d;
+  margin: 12px 0;
+}
+
+.product-rx {
+  background: #f4f7f5;
+  padding: 8px;
+  border-radius: 6px;
+  color: #607169;
+  font-size: 10px;
+}
+
+
+/* EMPTY STATES */
+
+.empty-state {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  color: #819087;
+}
+
+.empty-state b {
+  color: #40534a;
+  font-size: 13px;
+}
+
+.empty-state p {
+  max-width: 260px;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+/* FOOTER */
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 25px 5px;
+  font-size: 10px;
+  color: #96a49c;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+
+  .inbox-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .main-content {
+    padding: 22px 18px;
+  }
+
+}
+
+@media(max-width: 750px) {
+
+  .sidebar {
+    position: fixed;
+    z-index: 100;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    transition: left .2s ease;
+  }
+
+  .sidebar.mobile-open {
+    left: 0;
+  }
+
+  .mobile-close {
+    display: block;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    color: white;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+    border: 0;
+    background: white;
+    color: #20302a;
+    padding: 8px;
+    border-radius: 7px;
+  }
+
+  .main-content {
+    padding: 18px 12px;
+  }
+
+  .top-header {
+    align-items: flex-start;
+  }
+
+  .top-header h1 {
+    font-size: 21px;
+  }
+
+  .connection-label {
+    display: none;
+  }
+
+  .inbox-layout {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .customer-panel {
+    min-height: 300px;
+  }
+
+  .chat-panel {
+    min-height: 500px;
+  }
+
+  .prescription-form {
+    grid-template-columns: 1fr;
+  }
+
+  .full-field {
+    grid-column: auto;
+  }
+
+  .prescription-file {
+    flex-wrap: wrap;
+  }
+
+  .app-footer {
+    flex-direction: column;
+  }
+
+}
